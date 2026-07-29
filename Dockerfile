@@ -36,6 +36,4 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 # 8. Puerto
 EXPOSE 80
 
-CMD php artisan optimize:clear && php artisan migrate --force && apache2-foreground
-
 CMD php artisan optimize:clear && php artisan migrate --force && php artisan db:seed --force && apache2-foreground
