@@ -8,9 +8,11 @@ Una aplicación web completa (**Full Stack**) para la gestión y reserva de cita
 
 El proyecto está desplegado y funcionando en la nube:
 
-- **🌐 Web Pública:** (https://stylecut-barber.netlify.app/)
-- **👮‍♂️ Panel de Administración:** https://stylecut-barber.netlify.app//admin
+- **🌐 Web Pública:** [stylecut-barber.netlify.app](https://stylecut-barber.netlify.app/)
+- **👮‍♂️ Panel de Administración:** https://stylecut-barber.netlify.app/admin
 - **🔌 Backend API:** Hospedado en Render (Dockerizado).
+
+> ℹ️ El backend está en el plan gratuito de Render: si lleva un rato sin uso, la primera petición puede tardar unos segundos en despertar el servidor.
 
 ---
 
