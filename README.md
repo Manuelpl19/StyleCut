@@ -47,7 +47,7 @@ Este proyecto utiliza una arquitectura **SPA** conectada a una **REST API**.
 - **Hosting:** Netlify
 
 ### Backend (Servidor)
-- **Framework:** Laravel 11
-- **Base de Datos:** PostgreSQL
+- **Framework:** Laravel 12
+- **Base de Datos:** PostgreSQL (Neon)
 - **Containerización:** Docker
 - **Hosting:** Render Cloud
