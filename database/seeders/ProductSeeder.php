@@ -13,8 +13,7 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         // Producto 1 
-        \App\Models\Product::create([
-            'name' => 'Cera Mate Premium',
+        \App\Models\Product::updateOrCreate(['name' => 'Cera Mate Premium'], [
             'description' => 'Fijación fuerte con acabado natural y mate. Ideal para estilos texturizados y modernos.',
             'price' => 15.99,
             'stock' => 50,
@@ -22,8 +21,7 @@ class ProductSeeder extends Seeder
         ]);
 
         // Producto 2
-        \App\Models\Product::create([
-            'name' => 'Aceite para Barba',
+        \App\Models\Product::updateOrCreate(['name' => 'Aceite para Barba'], [
             'description' => 'Hidratación profunda con aceites esenciales. Suaviza la barba y cuida la piel.',
             'price' => 12.50,
             'stock' => 30,
