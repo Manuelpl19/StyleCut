@@ -9,12 +9,10 @@ export default function Admin() {
   // Pedimos la lista al cargar
   useEffect(() => {
     fetch(`${API_URL}/appointments`)
-      .then(res => res.json())
-      .then(data => {
-        setAppointments(data);
-        setLoading(false);
-      })
-      .catch(err => console.error(err));
+      .then(res => (res.ok ? res.json() : []))
+      .then(data => setAppointments(Array.isArray(data) ? data : []))
+      .catch(err => console.error(err))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
