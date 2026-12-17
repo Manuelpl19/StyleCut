@@ -4,6 +4,7 @@ import { ShoppingBag, Scissors, Calendar } from 'lucide-react';
 import { useCartStore } from './cartStore';
 import CartDrawer from './CartDrawer';
 import Admin from './pages/Admin';
+import ServerWakeBanner from './ServerWakeBanner';
 import { Toaster } from 'sonner'; 
 
 // Páginas
@@ -61,6 +62,7 @@ function App() {
         
         <CartDrawer />
         <Navbar />
+        <ServerWakeBanner />
         
         <Routes>
           <Route path="/" element={<Home />} />

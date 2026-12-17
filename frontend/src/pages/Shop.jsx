@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { API_URL } from '../api';
 import { Star } from 'lucide-react';
 import { useCartStore } from '../cartStore';
 
@@ -6,10 +7,10 @@ export default function Shop() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const { addToCart } = useCartStore();
-  const API_URL = 'https://stylecut-backend.onrender.com/api/products';
+  const PRODUCTS_URL = `${API_URL}/products`;
 
   useEffect(() => {
-    fetch(API_URL)
+    fetch(PRODUCTS_URL)
       .then(res => res.ok ? res.json() : Promise.reject(res))
       .then(data => {
         setProducts(data);

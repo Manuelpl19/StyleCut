@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { API_URL } from '../api';
 import { Calendar, Clock, User, Scissors, CheckCircle, XCircle } from 'lucide-react';
 
 export default function Admin() {
@@ -7,7 +8,7 @@ export default function Admin() {
 
   // Pedimos la lista al cargar
   useEffect(() => {
-    fetch('https://stylecut-backend.onrender.com/api/appointments')
+    fetch(`${API_URL}/appointments`)
       .then(res => res.json())
       .then(data => {
         setAppointments(data);

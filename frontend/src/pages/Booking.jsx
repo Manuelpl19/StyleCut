@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { API_URL } from '../api';
 import { Clock, Check, Scissors, ChevronRight, Calendar as CalendarIcon, ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -15,7 +16,7 @@ export default function Booking() {
 
   // 1. Cargar Servicios al inicio
   useEffect(() => {
-    fetch('https://stylecut-backend.onrender.com/api/services')
+    fetch(`${API_URL}/services`)
       .then(res => res.json())
       .then(data => {
         setServices(data);
@@ -31,7 +32,7 @@ export default function Booking() {
       setAvailableSlots([]);
       
       // Llamada a la API 
-      fetch(`https://stylecut-backend.onrender.com/api/slots?date=${selectedDate}&service_id=${selectedService.id}`)
+      fetch(`${API_URL}/slots?date=${selectedDate}&service_id=${selectedService.id}`)
         .then(res => res.json())
         .then(data => {
           setAvailableSlots(data);
@@ -51,7 +52,7 @@ const handleBooking = async () => {
         return;
     }
 
-    const promise = fetch('https://stylecut-backend.onrender.com/api/appointments', {
+    const promise = fetch(`${API_URL}/appointments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
